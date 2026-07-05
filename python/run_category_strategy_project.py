@@ -529,14 +529,34 @@ def chart_category_growth(df: pd.DataFrame) -> None:
     plot_df = df.copy()
     plot_df["label"] = plot_df["category"] + " | " + plot_df["channel"]
     plot_df = plot_df.sort_values("dollar_change", ascending=False).head(12).sort_values("dollar_change")
-    colors = ["#0f766e" if x >= 0 else "#b91c1c" for x in plot_df["dollar_change"]]
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.barh(plot_df["label"], plot_df["dollar_change"], color=colors)
-    ax.axvline(0, color="#222222", linewidth=0.8)
-    ax.set_title("Latest 52 Week Dollar Change by Category and Channel")
-    ax.set_xlabel("Dollar Change vs Prior 52 Weeks")
+    y_positions = list(range(len(plot_df)))
+    bar_height = 0.38
+    latest_positions = [y + bar_height / 2 for y in y_positions]
+    prior_positions = [y - bar_height / 2 for y in y_positions]
+
+    fig, ax = plt.subplots(figsize=(11, 6.5))
+    ax.barh(
+        latest_positions,
+        plot_df["latest_52_dollars"],
+        height=bar_height,
+        color="#0f766e",
+        label="Latest 52 Weeks",
+    )
+    ax.barh(
+        prior_positions,
+        plot_df["prior_52_dollars"],
+        height=bar_height,
+        color="#94a3b8",
+        label="Prior 52 Weeks",
+    )
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels(plot_df["label"])
+    ax.set_title("Latest 52 Weeks vs Prior 52 Weeks by Category and Channel")
+    ax.set_xlabel("Dollar Sales")
     ax.set_ylabel("")
     ax.xaxis.set_major_formatter(lambda x, _pos: money(x))
+    ax.grid(axis="x", color="#e5e7eb", linewidth=0.7)
+    ax.legend(loc="lower right", frameon=False)
     fig.tight_layout()
     fig.savefig(CHART_DIR / "01_category_channel_growth.png", dpi=180)
     plt.close(fig)
