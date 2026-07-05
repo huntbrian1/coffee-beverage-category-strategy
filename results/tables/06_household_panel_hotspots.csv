@@ -1,0 +1,51 @@
+region,market_name,category,brand,avg_household_penetration_pct,avg_repeat_rate_pct,avg_units_per_buyer,avg_spend_per_trip,loyalty_depth_index
+Northeast,Boston,Creamer,Coffee-Mate,3.568,26.59,1.875,8.98,0.949
+West,Los Angeles,Creamer,Coffee-Mate,3.587,26.42,1.873,8.97,0.948
+South,Atlanta,Creamer,Coffee-Mate,3.496,26.64,1.876,8.99,0.931
+Northeast,New York,Creamer,Coffee-Mate,3.468,26.44,1.873,8.97,0.917
+Northeast,Philadelphia,Creamer,Coffee-Mate,3.3,27.18,1.885,9.03,0.897
+West,Los Angeles,Coffee,Starbucks at Home,2.981,25.76,1.814,17.21,0.768
+South,Dallas,Creamer,Coffee-Mate,2.741,27.15,1.884,9.03,0.744
+Midwest,Minneapolis,Creamer,Coffee-Mate,2.736,26.41,1.873,8.97,0.723
+Midwest,Chicago,Creamer,Coffee-Mate,2.481,27.84,1.895,9.08,0.691
+Northeast,New York,Coffee,Starbucks at Home,2.603,26.06,1.819,17.26,0.678
+West,Seattle,Creamer,Coffee-Mate,2.502,26.98,1.882,9.01,0.675
+South,Miami,Creamer,Coffee-Mate,2.483,26.27,1.87,8.96,0.652
+West,Phoenix,Creamer,Coffee-Mate,2.402,27.0,1.882,9.01,0.648
+Northeast,Boston,Coffee,Starbucks at Home,2.496,24.81,1.797,17.05,0.619
+Midwest,Detroit,Creamer,Coffee-Mate,2.221,27.1,1.884,9.02,0.602
+Northeast,Philadelphia,Coffee,Starbucks at Home,2.211,25.91,1.816,17.24,0.573
+Midwest,Minneapolis,Coffee,Starbucks at Home,2.09,25.86,1.815,17.23,0.54
+South,Atlanta,Coffee,Starbucks at Home,2.134,25.16,1.803,17.11,0.537
+West,Seattle,Coffee,Starbucks at Home,1.898,25.5,1.809,17.17,0.484
+South,Miami,Coffee,Starbucks at Home,1.721,25.52,1.809,17.17,0.439
+South,Dallas,Coffee,Starbucks at Home,1.704,25.28,1.805,17.13,0.431
+Midwest,Chicago,Coffee,Starbucks at Home,1.582,25.91,1.816,17.24,0.41
+West,Los Angeles,Creamer,Natural Bliss,1.645,24.78,1.847,11.06,0.408
+West,Phoenix,Coffee,Starbucks at Home,1.494,24.99,1.8,17.08,0.373
+Northeast,New York,Creamer,Natural Bliss,1.368,24.76,1.846,11.06,0.339
+Northeast,Boston,Creamer,Natural Bliss,1.399,23.91,1.833,10.98,0.334
+Midwest,Detroit,Coffee,Starbucks at Home,1.263,25.25,1.805,17.13,0.319
+South,Atlanta,Creamer,Natural Bliss,1.21,25.73,1.862,11.15,0.311
+Northeast,Philadelphia,Creamer,Natural Bliss,1.239,24.07,1.835,10.99,0.298
+Midwest,Minneapolis,Creamer,Natural Bliss,1.171,25.02,1.85,11.08,0.293
+West,Los Angeles,RTD Coffee,Starbucks at Home,1.158,24.37,1.417,4.94,0.282
+West,Seattle,Creamer,Natural Bliss,1.101,25.26,1.854,11.11,0.278
+South,Miami,Creamer,Natural Bliss,1.044,23.92,1.833,10.98,0.25
+Northeast,New York,RTD Coffee,Starbucks at Home,0.999,24.3,1.416,4.94,0.243
+South,Dallas,Creamer,Natural Bliss,0.943,24.25,1.838,11.01,0.229
+Northeast,Boston,Coffee,Nescafe,0.95,23.59,1.775,14.18,0.224
+Northeast,Boston,RTD Coffee,Starbucks at Home,0.938,23.8,1.409,4.92,0.223
+West,Los Angeles,Coffee,Nescafe,0.913,24.46,1.79,14.3,0.223
+Midwest,Chicago,Creamer,Natural Bliss,0.9,24.55,1.843,11.04,0.221
+Northeast,Philadelphia,RTD Coffee,Starbucks at Home,0.862,24.14,1.414,4.93,0.208
+Northeast,New York,Coffee,Nescafe,0.848,23.96,1.781,14.23,0.203
+South,Atlanta,Coffee,Nescafe,0.842,23.68,1.776,14.19,0.199
+South,Atlanta,RTD Coffee,Starbucks at Home,0.824,23.58,1.407,4.91,0.194
+Northeast,Philadelphia,Coffee,Nescafe,0.811,23.78,1.778,14.21,0.193
+Midwest,Minneapolis,RTD Coffee,Starbucks at Home,0.772,24.77,1.422,4.96,0.191
+West,Phoenix,Creamer,Natural Bliss,0.793,24.12,1.836,11.0,0.191
+West,Seattle,RTD Coffee,Starbucks at Home,0.762,24.98,1.425,4.97,0.19
+Midwest,Detroit,Creamer,Natural Bliss,0.773,24.1,1.836,10.99,0.186
+Midwest,Minneapolis,Coffee,Nescafe,0.746,23.86,1.779,14.22,0.178
+South,Dallas,Coffee,Nescafe,0.717,23.78,1.778,14.21,0.17

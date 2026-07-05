@@ -1,0 +1,66 @@
+table_name,field_name,description
+dim_calendar,week_id,Synthetic week identifier.
+dim_calendar,week_start,Monday week start date.
+dim_calendar,fiscal_year,Calendar fiscal year used for analysis.
+dim_calendar,fiscal_quarter,Calendar fiscal quarter.
+dim_calendar,season,Seasonal label used in demand simulation.
+dim_calendar,holiday_event,Retail event or holiday period.
+dim_market,market_id,Synthetic market identifier.
+dim_market,region,US region.
+dim_market,market_name,Representative DMA-style market.
+dim_market,coffee_index,Relative coffee demand index.
+dim_market,premium_index,Relative premium shopper index.
+dim_market,hispanic_household_index,Relative Hispanic household index used for powdered beverage demand.
+dim_retailer,retailer_id,Synthetic retailer identifier.
+dim_retailer,retailer_name,Retail customer/banner.
+dim_retailer,channel,Retail channel.
+dim_retailer,traffic_index,Relative traffic / volume index.
+dim_retailer,premium_shopper_index,Relative premium shopper skew.
+dim_retailer,price_sensitivity_index,Relative price sensitivity.
+dim_store,store_id,Representative store/banner-market cell identifier.
+dim_store,retailer_id,Retailer foreign key.
+dim_store,market_id,Market foreign key.
+dim_store,store_format,Store or fulfillment format.
+dim_store,urbanicity,Urban/suburban classification.
+dim_store,trade_area_income_index,Synthetic trade-area income index.
+dim_store,household_count,Synthetic households in trade area.
+dim_store,acv_weight,All commodity volume style weighting factor.
+dim_product,product_id,Synthetic product identifier.
+dim_product,upc,Fake UPC-like identifier.
+dim_product,manufacturer,Manufacturer grouping.
+dim_product,brand,Brand name.
+dim_product,category,Coffee & Beverage category.
+dim_product,segment,Product segment.
+dim_product,flavor_profile,Flavor or variety.
+dim_product,package_size,Consumer-facing package size.
+dim_product,premium_tier,"Value, mainstream, or premium price tier."
+dim_product,is_focus_sku,Portfolio focus SKU flag.
+fact_weekly_sales,week_start,Week foreign key.
+fact_weekly_sales,store_id,Store foreign key.
+fact_weekly_sales,product_id,Product foreign key.
+fact_weekly_sales,units_sold,Synthetic unit sales.
+fact_weekly_sales,dollar_sales,Synthetic dollar sales.
+fact_weekly_sales,gross_margin_dollars,Synthetic gross margin dollars.
+fact_weekly_sales,regular_price,Regular shelf price before promotion.
+fact_weekly_sales,average_selling_price,Realized average selling price.
+fact_weekly_sales,promo_flag,Temporary price reduction or promo flag.
+fact_weekly_sales,feature_flag,Ad/feature support flag.
+fact_weekly_sales,display_flag,Display support flag.
+fact_weekly_sales,digital_coupon_flag,Digital coupon support flag.
+fact_weekly_sales,promo_depth,Percent price reduction as decimal.
+fact_weekly_sales,acv_distribution,Synthetic weighted distribution measure.
+fact_weekly_sales,in_stock_rate,Synthetic in-stock rate.
+fact_weekly_sales,shelf_facings,Number of physical shelf facings.
+fact_weekly_sales,shelf_position,Physical or digital shelf placement.
+fact_household_panel,buyer_households,Synthetic buyer household count.
+fact_household_panel,household_penetration_pct,Buyer households as percent of market households.
+fact_household_panel,repeat_rate_pct,Synthetic repeat purchase rate.
+fact_household_panel,trips,Synthetic trips.
+fact_household_panel,units_per_buyer,Units per buying household.
+fact_household_panel,spend_per_trip,Dollar spend per trip.
+fact_ecommerce_search,search_term,Digital shelf search term.
+fact_ecommerce_search,organic_search_rank,Lower rank is better.
+fact_ecommerce_search,paid_search_flag,Paid search support flag.
+fact_ecommerce_search,page_views,Product page views.
+fact_ecommerce_search,add_to_cart_rate_pct,Add-to-cart rate.
+fact_ecommerce_search,conversion_rate_pct,Purchase conversion rate.

@@ -1,0 +1,18 @@
+category,manufacturer,brand,promoted_store_sku_weeks,base_store_sku_weeks,promoted_avg_units,base_avg_units,estimated_unit_lift_pct,promoted_margin_rate,base_margin_rate,margin_point_delta,avg_promo_depth,feature_rate,display_rate
+Creamer,Private Label,Store Brand,1903,8081,20.01,6.58,2.0389,0.1959,0.23,-3.41,0.19,0.251,0.3
+Powdered Beverage,Value Competitor,Daily Mug,1584,8400,10.92,3.65,1.9943,0.1957,0.23,-3.43,0.19,0.261,0.304
+Coffee,Private Label,Store Brand,3927,16041,16.38,5.48,1.9876,0.1959,0.23,-3.41,0.189,0.254,0.293
+Coffee,Value Competitor,Daily Mug,1962,8022,12.38,4.19,1.954,0.1958,0.23,-3.42,0.19,0.254,0.306
+Coffee,Nestle USA,Nescafe,4454,15514,15.56,5.31,1.9313,0.2147,0.2503,-3.56,0.191,0.265,0.286
+Creamer,Nestle USA,Coffee-Mate,9934,30002,28.5,9.87,1.8879,0.226,0.2582,-3.23,0.19,0.253,0.284
+Creamer,National Competitor,Delightful Creamer,4280,15688,25.96,9.25,1.8071,0.2357,0.27,-3.43,0.19,0.264,0.277
+Powdered Beverage,National Competitor,ChocoMix,1805,8179,12.22,4.37,1.7993,0.2358,0.27,-3.42,0.19,0.283,0.273
+Coffee,Nestle USA,Seattle's Best,2137,7847,14.13,5.14,1.752,0.236,0.27,-3.4,0.189,0.255,0.287
+Coffee,National Competitor,Cafe Cup,4270,15698,19.27,7.02,1.7464,0.2357,0.27,-3.43,0.19,0.252,0.291
+Powdered Beverage,Nestle USA,Nesquik,2211,7773,19.85,7.23,1.7437,0.236,0.27,-3.4,0.189,0.262,0.301
+Creamer,Nestle USA,Natural Bliss,5060,14908,20.68,7.92,1.6103,0.286,0.32,-3.4,0.189,0.254,0.292
+RTD Coffee,National Competitor,Cold Brew Co,1869,8115,15.67,6.05,1.5891,0.2862,0.32,-3.38,0.188,0.27,0.265
+Creamer,Emerging Brand,Plant Pour,4307,15661,8.57,3.31,1.587,0.2859,0.32,-3.41,0.189,0.254,0.289
+RTD Coffee,Nestle USA,Starbucks at Home,2253,7731,28.13,10.91,1.5776,0.2861,0.32,-3.39,0.189,0.258,0.275
+Coffee,Nestle USA,Starbucks at Home,7764,22188,23.68,9.29,1.5482,0.286,0.32,-3.4,0.189,0.261,0.287
+RTD Coffee,Emerging Brand,Flash Brew,1826,8158,11.34,4.47,1.5337,0.2859,0.32,-3.41,0.189,0.256,0.292

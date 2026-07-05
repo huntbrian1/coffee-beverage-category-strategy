@@ -1,0 +1,7 @@
+timing,workstream,action,stakeholders,deliverable
+Week 1,Data validation,"Rebuild the latest 52 / prior 52 read with real syndicated measures and confirm TDP, ACV, velocity, base, incremental, price, feature, and display definitions.","Category Strategy, Category Management, Sales Analytics",Validated scorecard and metric definitions
+Week 1,Customer prioritization,"Review the top customer-market-SKU opportunities with customer teams and remove items blocked by modular timing, supply constraints, or discontinued items.","Sales, Supply Chain, Category Strategy",Cleaned opportunity list with owner and status
+Week 2,Promo quality,"Split promo read into base, incremental, feature, display, and depth tiers so Revenue Management can separate good lift from margin leakage.","Revenue Management, Sales, Brand",Promo quality matrix
+Week 2,Retailer story,"Build Costco and Walmart readouts around category growth, shopper need, execution gap, and the specific ask.","Sales, Category Management",Two customer-ready readouts
+Week 3,Digital shelf,"Validate search-rank opportunities with retailer eCommerce data, paid search spend, content score, and conversion by device if available.","eCommerce, Brand, Retail Media",Digital shelf action list
+Week 4,Leadership readout,"Consolidate validated actions into a category growth roadmap with expected impact, owner, timing, and risk.","Category Strategy, Sales, Brand, Revenue Management, eCommerce",30-day category action roadmap
