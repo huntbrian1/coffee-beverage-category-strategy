@@ -557,6 +557,14 @@ def chart_category_growth(df: pd.DataFrame) -> None:
     ax.xaxis.set_major_formatter(lambda x, _pos: money(x))
     ax.grid(axis="x", color="#e5e7eb", linewidth=0.7)
     ax.legend(loc="lower right", frameon=False)
+
+    label_offset = plot_df[["latest_52_dollars", "prior_52_dollars"]].to_numpy().max() * 0.01
+    for y_position, value in zip(latest_positions, plot_df["latest_52_dollars"]):
+        ax.text(value + label_offset, y_position, money(value), va="center", fontsize=8)
+    for y_position, value in zip(prior_positions, plot_df["prior_52_dollars"]):
+        ax.text(value + label_offset, y_position, money(value), va="center", fontsize=8, color="#475569")
+    ax.set_xlim(0, plot_df[["latest_52_dollars", "prior_52_dollars"]].to_numpy().max() * 1.13)
+
     fig.tight_layout()
     fig.savefig(CHART_DIR / "01_category_channel_growth.png", dpi=180)
     plt.close(fig)

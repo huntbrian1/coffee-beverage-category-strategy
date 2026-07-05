@@ -17,7 +17,15 @@ The data is synthetic and shareable. It is not actual Circana, retailer, Nestle,
 
 ## Visual Preview
 
-![Latest 52 Week Dollar Change by Category and Channel](results/charts/01_category_channel_growth.png)
+![Latest 52 Weeks vs Prior 52 Weeks by Category and Channel](results/charts/01_category_channel_growth.png)
+
+![Nestle USA Share Point Change by Brand](results/charts/02_nestle_brand_share_change.png)
+
+![Top Customer-SKU Opportunity Scores](results/charts/04_customer_sku_opportunity_score.png)
+
+## Excel Workbook
+
+The stakeholder-ready Excel workbook is here: `results/excel/category_strategy_stakeholder_workbook.xlsx`.
 
 ## Business Question
 
