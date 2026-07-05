@@ -11,9 +11,10 @@ The data is synthetic and shareable. It is not actual Circana, retailer, Nestle,
 3. `customer_playbook.md` - retailer-specific commercial moves.
 4. `interview_talk_track.md` - how to explain the project in an interview.
 5. `synthetic_data_notes.md` - how the synthetic data was designed.
-6. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
-7. `results/excel/category_strategy_action_plan.xlsx` - formatted Excel action-plan artifact.
-8. `executive_summary.md` - concise results summary.
+6. `results/excel/category_strategy_stakeholder_workbook.xlsx` - stakeholder-ready Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
+7. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
+8. `results/excel/category_strategy_action_plan.xlsx` - smaller formatted Excel action-plan artifact.
+9. `executive_summary.md` - concise results summary.
 
 ## Visual Preview
 
@@ -41,6 +42,7 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `python/run_category_strategy_project.py` - Python project runner.
 - `results/tables/` - Query outputs as CSV.
 - `results/charts/` - Python-generated charts.
+- `results/excel/category_strategy_stakeholder_workbook.xlsx` - primary Excel workbook for stakeholder/Claude review.
 - `results/excel/category_strategy_action_plan.xlsx` - formatted Excel summary and action plan.
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
