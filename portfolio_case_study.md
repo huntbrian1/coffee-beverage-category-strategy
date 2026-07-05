@@ -7,7 +7,7 @@ Identify where a Coffee & Beverage portfolio should focus to grow category dolla
 ## Tools
 
 - SQL: joins, CTEs, window logic, scorecards, share calculations, promo reads, opportunity ranking.
-- Python: project runner, chart generation, table exports, directional opportunity sizing, written output generation.
+- Python: project runner, chart generation, table exports, and directional opportunity sizing.
 - SQLite: local analytical database with fact and dimension tables.
 
 ## Dataset
@@ -98,10 +98,9 @@ Digital shelf opportunity score is a prioritization index, not a dollar forecast
 | 5 | Defend Nescafe and Seattle's Best share without over-discounting | Share defense and promo quality | 0.32 pts at risk | Revenue Management + Category Strategy + Sales |
 | 6 | Treat RTD Coffee as the high-growth test bed | Category vision and channel test | $39.4K | Category Strategy + Brand + Customer Teams |
 
-## What This Demonstrates
+## Implications
 
-- Translates syndicated-style data into a category-first business story.
-- Connects sales, shopper, customer, marketplace, and eCommerce signals.
-- Produces customer-specific recommendations instead of generic dashboard observations.
-- Balances growth, share, margin, distribution, in-stock, and digital shelf tradeoffs.
-- Communicates findings in a format that Sales, Brand, Revenue Management, eCommerce, and Category Management could use.
+- The first customer read should focus on Costco coffee execution, especially Starbucks at Home focus SKUs.
+- Walmart follow-up should start with availability and replenishment, not a bigger distribution ask.
+- Promo support still matters, but events need a clearer read on base versus incremental sales before increasing spend.
+- Digital shelf work is worth prioritizing where conversion is already healthy and organic rank is weak.

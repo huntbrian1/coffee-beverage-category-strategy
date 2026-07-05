@@ -42,7 +42,7 @@ The target rank of 8 is a practical first-page threshold. A SKU with strong conv
 
 ## QA Checks
 
-| artifact | rows |
+| output | rows |
 | --- | --- |
 | category_channel_growth_rows | 20 |
 | brand_share_rows | 17 |
@@ -56,7 +56,6 @@ Additional QA steps performed by the project runner:
 
 - Rebuilds all result tables from the SQLite database.
 - Regenerates all charts from the current query outputs.
-- Rewrites the executive summary and portfolio documents from the latest results.
 - Rebuilds the distributable zip after each run.
 - Normalizes synthetic household basket metrics so they read like plausible CPG panel outputs.
 
@@ -69,7 +68,7 @@ Additional QA steps performed by the project runner:
 - Household panel metrics are synthetic proxies and should be replaced with real panel or loyalty data in a production setting.
 - The data-generation assumptions are documented in `synthetic_data_notes.md` so the synthetic inputs can be challenged rather than treated as a black box.
 
-## How I Would Extend This With Real Data
+## Real Data Extensions
 
 1. Add Circana/Nielsen measures such as TDP, ACV, velocity, base/incremental sales, and price per unit.
 2. Bring in customer-specific shelf, modular, and planogram constraints.

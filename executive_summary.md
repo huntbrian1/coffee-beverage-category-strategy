@@ -38,15 +38,3 @@ Analysis period:
 | 4 | Use Coffee-Mate household strength to defend creamer leadership | Assortment and shopper messaging | $4.4K |
 | 5 | Defend Nescafe and Seattle's Best share without over-discounting | Share defense and promo quality | 0.32 pts at risk |
 | 6 | Treat RTD Coffee as the high-growth test bed | Category vision and channel test | $39.4K |
-
-## Files To Review
-
-- `portfolio_case_study.md`
-- `stakeholder_recommendations.md`
-- `customer_playbook.md`
-- `synthetic_data_notes.md`
-- `methodology_and_qa.md`
-- `sql/category_strategy_queries.sql`
-- `python/run_category_strategy_project.py`
-- `results/tables/`
-- `results/charts/`

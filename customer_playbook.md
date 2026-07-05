@@ -1,7 +1,5 @@
 # Customer Playbook
 
-This is the version I would use to prep a customer-team conversation. It is intentionally practical: buyer need, proof, ask, and watchout.
-
 ## Costco: Make Starbucks at Home the Club Coffee Trip
 
 | Item | Read |

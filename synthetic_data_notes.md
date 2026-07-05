@@ -65,13 +65,9 @@ Household panel metrics are derived as synthetic proxies for:
 - units per buyer,
 - spend per trip.
 
-The basket metrics were normalized after generation so they read like plausible CPG panel outputs rather than raw simulation artifacts.
+The basket metrics were normalized after generation so they read like plausible CPG panel outputs rather than raw simulation leftovers.
 
-## How I Would Explain This In An Interview
-
-"I used synthetic data because real Circana and retailer data is confidential. I tried to make the dataset realistic by building it around CPG drivers: base velocity, distribution, in-stock, price, promotion, feature/display, shelf position, seasonality, retailer channel, market fit, household behavior, and digital shelf rank. The exact results are not the point. The point is that the analysis workflow mirrors how I would turn syndicated and customer data into a category strategy recommendation."
-
-## What I Would Replace With Real Data
+## Real Data Replacements
 
 | Synthetic Proxy | Real-World Replacement |
 |---|---|

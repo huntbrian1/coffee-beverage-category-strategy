@@ -47,7 +47,7 @@ This should not be framed as a broad "category is up" story. The useful read is 
 | Walmart | Dallas | Starbucks at Home | P006 | 0.938 | 191.36 |
 | Walmart | Seattle | Natural Bliss | P004 | 0.945 | 118.41 |
 
-## First 30 Days
+## Validation Roadmap
 
 | timing | workstream | deliverable |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ This should not be framed as a broad "category is up" story. The useful read is 
 | Week 2 | Promo quality | Promo quality matrix |
 | Week 2 | Retailer story | Two customer-ready readouts |
 | Week 3 | Digital shelf | Digital shelf action list |
-| Week 4 | Leadership readout | 30-day category action roadmap |
+| Week 4 | Action plan | Validated category action roadmap |
 
 ## Watchout
 
