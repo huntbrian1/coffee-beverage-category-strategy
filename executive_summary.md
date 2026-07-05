@@ -38,3 +38,10 @@ Analysis period:
 | 4 | Use Coffee-Mate household strength to defend creamer leadership | Assortment and shopper messaging | $4.4K |
 | 5 | Defend Nescafe and Seattle's Best share without over-discounting | Share defense and promo quality | 0.32 pts at risk |
 | 6 | Treat RTD Coffee as the high-growth test bed | Category vision and channel test | $39.4K |
+
+## Validation Follow-Up
+
+1. Confirm Costco Starbucks at Home opportunities against modular timing, display windows, pack economics, and supply.
+2. Pull real TDP, ACV, velocity, base sales, and incremental sales before making final distribution or promo recommendations.
+3. Add paid search spend and content quality metrics to separate digital shelf rank issues from media investment issues.
+4. Rebuild opportunity sizing with customer-validated ACV/TDP, margin, and supply constraints before using it as a forecast.
