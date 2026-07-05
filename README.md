@@ -12,7 +12,12 @@ The data is synthetic and shareable. It is not actual Circana, retailer, Nestle,
 4. `interview_talk_track.md` - how to explain the project in an interview.
 5. `synthetic_data_notes.md` - how the synthetic data was designed.
 6. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
-7. `executive_summary.md` - concise results summary.
+7. `results/excel/category_strategy_action_plan.xlsx` - formatted Excel action-plan artifact.
+8. `executive_summary.md` - concise results summary.
+
+## Visual Preview
+
+![Latest 52 Week Dollar Change by Category and Channel](results/charts/01_category_channel_growth.png)
 
 ## Business Question
 
@@ -36,6 +41,7 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `python/run_category_strategy_project.py` - Python project runner.
 - `results/tables/` - Query outputs as CSV.
 - `results/charts/` - Python-generated charts.
+- `results/excel/category_strategy_action_plan.xlsx` - formatted Excel summary and action plan.
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
 - `interview_talk_track.md` - concise presentation script.
@@ -50,8 +56,8 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 
 From the project folder:
 
-```powershell
-C:\Users\J1999\anaconda3\python.exe .\python\run_category_strategy_project.py
+```bash
+python python/run_category_strategy_project.py
 ```
 
 Dataset window: 2024-01-01 to 2026-06-29.
