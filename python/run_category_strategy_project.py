@@ -780,10 +780,7 @@ Analysis period:
 - `portfolio_case_study.md`
 - `monday_morning_memo.md`
 - `customer_playbook.md`
-- `objection_handling.md`
 - `synthetic_data_notes.md`
-- `interview_talk_track.md`
-- `job_alignment.md`
 - `methodology_and_qa.md`
 - `sql/category_strategy_queries.sql`
 - `python/run_category_strategy_project.py`
@@ -798,21 +795,21 @@ def write_readme(outputs: dict[str, pd.DataFrame]) -> None:
     readme = f"""
 # Nestle Coffee & Beverage Category Strategy Project
 
-This is an interview-ready category strategy project tailored to a Coffee & Beverage Analyst / Category Management role. It uses only Python and SQL: SQLite for analysis queries, and Python for running the project, exporting tables, and creating charts.
+This is a Coffee & Beverage category strategy portfolio case study for CPG commercial analytics and category management. It uses only Python and SQL: SQLite for analysis queries, and Python for running the project, exporting tables, and creating charts.
 
 The data is synthetic and shareable. It is not actual Circana, retailer, Nestle, or competitor data.
 
 ## Start Here
 
 1. `portfolio_case_study.md` - polished project narrative.
-2. `monday_morning_memo.md` - how I would turn the readout into action.
-3. `customer_playbook.md` - retailer-specific commercial moves.
-4. `interview_talk_track.md` - how to explain the project in an interview.
-5. `synthetic_data_notes.md` - how the synthetic data was designed.
-6. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
-7. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
-8. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
-9. `executive_summary.md` - concise results summary.
+2. `executive_summary.md` - concise results summary.
+3. `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
+4. `synthetic_data_notes.md` - how the synthetic data was designed.
+5. `customer_playbook.md` - retailer-specific commercial moves.
+6. `monday_morning_memo.md` - concise stakeholder follow-up note.
+7. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
+8. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
+9. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
 
 ## Visual Preview
 
@@ -844,12 +841,9 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `results/excel/category_strategy_action_plan.xlsx` - manually maintained supporting Excel summary and action plan; not generated or overwritten by the Python runner.
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
-- `interview_talk_track.md` - concise presentation script.
-- `job_alignment.md` - mapping to the role requirements.
 - `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
 - `monday_morning_memo.md` - internal stakeholder note.
 - `customer_playbook.md` - customer-facing action framing.
-- `objection_handling.md` - concise answers to likely interview pushback.
 - `synthetic_data_notes.md` - how the synthetic dataset was structured and stress-tested.
 
 ## Run It
@@ -965,94 +959,6 @@ Digital shelf opportunity score is a prioritization index, not a dollar forecast
 - Communicates findings in a format that Sales, Brand, Revenue Management, eCommerce, and Category Management could use.
 """
     (PROJECT_ROOT / "portfolio_case_study.md").write_text(textwrap.dedent(case_study).strip() + "\n", encoding="utf-8")
-
-
-def write_interview_talk_track(outputs: dict[str, pd.DataFrame]) -> None:
-    action_plan = outputs["07_prioritized_action_plan"]
-    growth = outputs["01_category_channel_growth"]
-    top_growth = growth.sort_values("dollar_change", ascending=False).iloc[0]
-    share = outputs["02_brand_share_change"]
-    top_share = share[share["manufacturer"] == "Nestle USA"].sort_values("share_point_change", ascending=False).iloc[0]
-
-    talk_track = f"""
-# Interview Talk Track
-
-## 30-Second Version
-
-I built a Python and SQL category strategy case study for a Coffee & Beverage portfolio. The project analyzes latest-52-week growth, brand share, promotion lift, household panel behavior, customer-SKU whitespace, and eCommerce digital shelf signals. The output is a prioritized action plan that tells the business where to push distribution, merchandising, in-stock recovery, promo quality, and digital shelf execution.
-
-## 90-Second Version
-
-The business question was: where should Coffee & Beverage category strategy focus to grow the category and improve customer plans?
-
-I created a SQLite database with weekly store-SKU sales, market, retailer, product, promotion, shelf, household panel, and eCommerce search data. Then I used SQL for the core analysis: category growth, share movement, promo lift, customer opportunity scoring, and digital shelf ranking. Python runs the project end to end, exports the tables, creates the charts, and writes the executive outputs.
-
-The biggest finding was that Coffee drove the largest dollar growth, with {top_growth['category']} in {top_growth['channel']} up {money(top_growth['dollar_change'])}, while Starbucks at Home had the strongest Nestle USA share gain at +{top_share['share_point_change']:.2f} points in {top_share['category']}. The most actionable insight was at the customer-SKU level: Starbucks at Home focus SKUs at Costco and Walmart showed the clearest opportunity for merchandising and in-stock recovery.
-
-If I had real Circana and customer data, I would validate these findings with causal promo reads, incrementality, actual distribution points, and retailer-specific constraints. But the project shows how I structure the problem, build the analysis, and turn it into a commercial plan.
-
-## Three Points To Emphasize
-
-1. I did not stop at charts. I turned the analysis into customer-ready actions.
-2. I separated dollar growth, percent growth, share movement, and execution opportunity.
-3. I included caveats because synthetic data is useful for method demonstration, not for claiming real company performance.
-
-## Best Questions To Invite
-
-- "How did you build the opportunity score?"
-- "How would you validate this with Circana?"
-- "What would you recommend to Sales versus Brand versus eCommerce?"
-- "How would this change if margin were the primary constraint?"
-
-## Prioritized Actions To Mention
-
-{markdown_table(action_plan, ["priority", "initiative", "commercial_lever", "directional_size"], limit=6)}
-
-## Honest Caveat
-
-This is synthetic data. I would describe it as a portfolio case study designed to demonstrate how I analyze category, shopper, customer, marketplace, and digital shelf signals using SQL and Python.
-"""
-    (PROJECT_ROOT / "interview_talk_track.md").write_text(textwrap.dedent(talk_track).strip() + "\n", encoding="utf-8")
-
-
-def write_job_alignment(outputs: dict[str, pd.DataFrame]) -> None:
-    action_plan = outputs["07_prioritized_action_plan"]
-    alignment = f"""
-# Job Alignment: Analyst, Category Strategy / Category Management
-
-## Why This Project Fits The Role
-
-This project was built around the core responsibilities in the Coffee & Beverage Category Strategy role: mining category, shopper, consumer, customer, competitive, marketplace, and internal performance signals to create actionable growth recommendations.
-
-## Requirement Mapping
-
-| Role Need | Where This Project Shows It |
-|---|---|
-| Analyze category, shopper, consumer, customer, and competitive trends | Category growth, brand share, household panel, eCommerce search, customer-SKU opportunity tables |
-| Generate data-driven recommendations | `results/tables/07_prioritized_action_plan.csv` and `executive_summary.md` |
-| Build reporting frameworks | SQL scorecards, exported CSV result tables, generated charts |
-| Support category visions and long-range plans | RTD Coffee growth read, Starbucks at Home share story, Coffee-Mate household penetration story |
-| Optimize distribution, assortment, shelf placement, and merchandising | Customer-SKU opportunity scoring and recommended lever assignment |
-| Champion analytics and reporting capabilities | End-to-end Python runner with reproducible SQL outputs |
-| Work cross-functionally | Recommendations identify Sales, Brand, Revenue Management, eCommerce, Supply Chain, and Category Strategy owners |
-
-## Strongest Interview Proof Points
-
-- The analysis uses a large fact table, not a tiny spreadsheet.
-- SQL does the business logic; Python automates the workflow and visualization.
-- Recommendations are customer-market-SKU specific.
-- The project balances growth, share, margin, in-stock, distribution, and digital shelf.
-- The output includes both analytical artifacts and executive communication.
-
-## Commercial Action Plan Snapshot
-
-{markdown_table(action_plan, ["priority", "initiative", "owner", "primary_kpi"], limit=8)}
-
-## How To Position It
-
-"I built this as a synthetic Circana-style category strategy case study. My goal was to show how I would take messy category and customer data, structure it in SQL, analyze it in Python, and turn it into commercial recommendations a category strategy team could actually use."
-"""
-    (PROJECT_ROOT / "job_alignment.md").write_text(textwrap.dedent(alignment).strip() + "\n", encoding="utf-8")
 
 
 def write_methodology_and_qa(outputs: dict[str, pd.DataFrame]) -> None:
@@ -1364,51 +1270,6 @@ This is the version I would use to prep a customer-team conversation. It is inte
     (PROJECT_ROOT / "customer_playbook.md").write_text(textwrap.dedent(playbook).strip() + "\n", encoding="utf-8")
 
 
-def write_objection_handling(outputs: dict[str, pd.DataFrame]) -> None:
-    action_plan = outputs["07_prioritized_action_plan"]
-    objection_doc = f"""
-# Objection Handling
-
-These are the answers I would give if someone pressed on the project in an interview. Short, honest, and specific.
-
-## "Is this real Nestle or Circana data?"
-
-No. It is synthetic data built to mirror the structure of a CPG category strategy problem. I would not claim these are real company results. The point is to show how I structure the analysis and turn it into recommendations. I documented the data assumptions in `synthetic_data_notes.md` so the logic is transparent.
-
-## "How do you know promo caused the lift?"
-
-I do not know causality from the current descriptive read. I would treat it as a screen. The next step would be a controlled read using base/incremental sales, price depth, feature/display, seasonality, and comparable non-promoted weeks or matched markets.
-
-## "Why should a customer care?"
-
-Because the recommendations are not just brand-first. They connect category growth, shopper behavior, execution gaps, and a specific customer action. For example, Costco gets a club coffee-trip story, while Walmart gets a practical in-stock recovery story.
-
-## "What would you do differently with real data?"
-
-I would replace the synthetic proxies with actual TDP, ACV, velocity, base/incremental sales, retailer modular timing, planogram constraints, and supply/in-stock feeds. I would also validate digital shelf with spend and content-quality data.
-
-## "What is the most important recommendation?"
-
-Do not boil the ocean. Start with the highest-confidence execution plays: Starbucks at Home at Costco, Walmart in-stock recovery, and digital shelf rank fixes where conversion is already healthy.
-
-## "Why is Walmart high priority if the modeled leakage is small?"
-
-Because priority is not only dollar size. Walmart has a meaningful sales base, high-velocity SKUs, and an execution lever that a customer team can act on quickly. The modeled leakage is small because simulated in-stock rates are already high, but the account-management value is in validating whether the remaining gaps are concentrated in important markets or weeks.
-
-## Action Plan Reference
-
-{markdown_table(action_plan, ["priority", "initiative", "primary_kpi", "owner"], limit=6)}
-
-## What I Would Not Say
-
-- I would not say this proves real Nestle performance.
-- I would not call the promo analysis causal.
-- I would not present directional opportunity sizing as a forecast.
-- I would not recommend adding distribution without checking supply, modular timing, and retailer constraints.
-"""
-    (PROJECT_ROOT / "objection_handling.md").write_text(textwrap.dedent(objection_doc).strip() + "\n", encoding="utf-8")
-
-
 def make_charts(outputs: dict[str, pd.DataFrame]) -> None:
     CHART_DIR.mkdir(parents=True, exist_ok=True)
     chart_category_growth(outputs["01_category_channel_growth"])
@@ -1440,13 +1301,10 @@ def main() -> None:
     write_executive_summary(outputs)
     write_readme(outputs)
     write_portfolio_case_study(outputs)
-    write_interview_talk_track(outputs)
-    write_job_alignment(outputs)
     write_methodology_and_qa(outputs)
     write_synthetic_data_notes(outputs)
     write_monday_morning_memo(outputs)
     write_customer_playbook(outputs)
-    write_objection_handling(outputs)
     zip_project()
     print(f"Project built: {PROJECT_ROOT}")
     print(f"Zip built: {ZIP_PATH}")

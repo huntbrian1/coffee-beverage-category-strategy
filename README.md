@@ -1,20 +1,20 @@
 # Nestle Coffee & Beverage Category Strategy Project
 
-This is an interview-ready category strategy project tailored to a Coffee & Beverage Analyst / Category Management role. It uses only Python and SQL: SQLite for analysis queries, and Python for running the project, exporting tables, and creating charts.
+This is a Coffee & Beverage category strategy portfolio case study for CPG commercial analytics and category management. It uses only Python and SQL: SQLite for analysis queries, and Python for running the project, exporting tables, and creating charts.
 
 The data is synthetic and shareable. It is not actual Circana, retailer, Nestle, or competitor data.
 
 ## Start Here
 
 1. `portfolio_case_study.md` - polished project narrative.
-2. `monday_morning_memo.md` - how I would turn the readout into action.
-3. `customer_playbook.md` - retailer-specific commercial moves.
-4. `interview_talk_track.md` - how to explain the project in an interview.
-5. `synthetic_data_notes.md` - how the synthetic data was designed.
-6. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
-7. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
-8. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
-9. `executive_summary.md` - concise results summary.
+2. `executive_summary.md` - concise results summary.
+3. `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
+4. `synthetic_data_notes.md` - how the synthetic data was designed.
+5. `customer_playbook.md` - retailer-specific commercial moves.
+6. `monday_morning_memo.md` - concise stakeholder follow-up note.
+7. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
+8. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
+9. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
 
 ## Visual Preview
 
@@ -46,12 +46,9 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `results/excel/category_strategy_action_plan.xlsx` - manually maintained supporting Excel summary and action plan; not generated or overwritten by the Python runner.
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
-- `interview_talk_track.md` - concise presentation script.
-- `job_alignment.md` - mapping to the role requirements.
 - `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
 - `monday_morning_memo.md` - internal stakeholder note.
 - `customer_playbook.md` - customer-facing action framing.
-- `objection_handling.md` - concise answers to likely interview pushback.
 - `synthetic_data_notes.md` - how the synthetic dataset was structured and stress-tested.
 
 ## Run It
