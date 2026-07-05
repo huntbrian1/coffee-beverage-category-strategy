@@ -11,7 +11,7 @@ The data is synthetic and shareable. It is not actual Circana, retailer, Nestle,
 3. `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
 4. `synthetic_data_notes.md` - how the synthetic data was designed.
 5. `customer_playbook.md` - retailer-specific commercial moves.
-6. `monday_morning_memo.md` - concise stakeholder follow-up note.
+6. `stakeholder_recommendations.md` - stakeholder next-step recommendations.
 7. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
 8. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
 9. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
@@ -47,7 +47,7 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
 - `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
-- `monday_morning_memo.md` - internal stakeholder note.
+- `stakeholder_recommendations.md` - stakeholder recommendations and first actions.
 - `customer_playbook.md` - customer-facing action framing.
 - `synthetic_data_notes.md` - how the synthetic dataset was structured and stress-tested.
 

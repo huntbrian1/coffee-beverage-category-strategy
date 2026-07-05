@@ -42,7 +42,7 @@ Analysis period:
 ## Files To Review
 
 - `portfolio_case_study.md`
-- `monday_morning_memo.md`
+- `stakeholder_recommendations.md`
 - `customer_playbook.md`
 - `synthetic_data_notes.md`
 - `methodology_and_qa.md`

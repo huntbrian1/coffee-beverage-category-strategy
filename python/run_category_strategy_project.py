@@ -778,7 +778,7 @@ Analysis period:
 ## Files To Review
 
 - `portfolio_case_study.md`
-- `monday_morning_memo.md`
+- `stakeholder_recommendations.md`
 - `customer_playbook.md`
 - `synthetic_data_notes.md`
 - `methodology_and_qa.md`
@@ -806,7 +806,7 @@ The data is synthetic and shareable. It is not actual Circana, retailer, Nestle,
 3. `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
 4. `synthetic_data_notes.md` - how the synthetic data was designed.
 5. `customer_playbook.md` - retailer-specific commercial moves.
-6. `monday_morning_memo.md` - concise stakeholder follow-up note.
+6. `stakeholder_recommendations.md` - stakeholder next-step recommendations.
 7. `results/excel/category_strategy_stakeholder_workbook.xlsx` - manually built stakeholder Excel workbook with dashboard, linked analysis tabs, formulas, native charts, dropdowns, and data appendix.
 8. `results/tables/07_prioritized_action_plan.csv` - recommended business actions.
 9. `results/excel/category_strategy_action_plan.xlsx` - smaller manually maintained Excel action-plan artifact.
@@ -842,7 +842,7 @@ Where should Coffee & Beverage category strategy focus to grow the category, pro
 - `executive_summary.md` - Business summary and recommendations.
 - `portfolio_case_study.md` - business case study format.
 - `methodology_and_qa.md` - analysis logic, quality checks, and caveats.
-- `monday_morning_memo.md` - internal stakeholder note.
+- `stakeholder_recommendations.md` - stakeholder recommendations and first actions.
 - `customer_playbook.md` - customer-facing action framing.
 - `synthetic_data_notes.md` - how the synthetic dataset was structured and stress-tested.
 
@@ -1141,7 +1141,7 @@ The basket metrics were normalized after generation so they read like plausible 
     (PROJECT_ROOT / "synthetic_data_notes.md").write_text(textwrap.dedent(notes).strip() + "\n", encoding="utf-8")
 
 
-def write_monday_morning_memo(outputs: dict[str, pd.DataFrame]) -> None:
+def write_stakeholder_recommendations(outputs: dict[str, pd.DataFrame]) -> None:
     growth = outputs["01_category_channel_growth"]
     share = outputs["02_brand_share_change"]
     opp = outputs["04_customer_sku_opportunity_score"]
@@ -1160,31 +1160,31 @@ def write_monday_morning_memo(outputs: dict[str, pd.DataFrame]) -> None:
     ].head(5)
 
     memo = f"""
-# Monday Morning Memo
+# Stakeholder Recommendations
 
-## Subject
+## Immediate Readout
 
-Coffee & Beverage L52 read: where I would push first
+Coffee & Beverage L52 read: recommended first moves
 
-## Short Version
+## Summary
 
-I would not make this a broad "category is up" story. The useful story is narrower: Coffee is creating the largest dollar growth, Starbucks at Home is gaining share, and the best next moves are customer-specific execution fixes.
+This should not be framed as a broad "category is up" story. The useful read is narrower: Coffee is creating the largest dollar growth, Starbucks at Home is gaining share, and the best next moves are customer-specific execution fixes.
 
-## What I Would Lead With
+## Recommended Focus
 
 - Coffee in Grocery is the largest category-channel dollar gain, up {money(top_growth['dollar_change'])}.
 - Starbucks at Home is the clearest share story, up {top_share['share_point_change']:.2f} share points in {top_share['category']}.
 - The first customer conversation should be Costco coffee, not a general portfolio review.
 - Walmart deserves a practical in-stock follow-up because the opportunity is less about persuasion and more about execution discipline.
 
-## What I Would Ask For
+## Next Data Pulls
 
 1. Confirm whether the Costco Starbucks at Home opportunities line up with actual modular timing and display windows.
 2. Pull real TDP / ACV / velocity for P006, P007, and P028 before making any distribution claim.
 3. Ask Revenue Management to split promo lift into base and incremental. The current descriptive lift is useful, but not enough for a final promo recommendation.
 4. Ask eCommerce for paid search spend and content score so the digital shelf read can separate rank problems from media problems.
 
-## Two Customer Follow-Ups I Would Book
+## Customer Follow-Ups
 
 | Customer | Why | First Ask |
 |---|---|---|
@@ -1203,9 +1203,9 @@ I would not make this a broad "category is up" story. The useful story is narrow
 
 ## Watchout
 
-I would be careful not to oversell the dollar sizing. The ranking is the value here. With real Circana/customer data, I would rebuild the impact model using actual ACV/TDP, base versus incremental, supply constraints, and retailer-specific execution calendars.
+Avoid overselling the dollar sizing. The ranking is the value here. With real Circana/customer data, the next version should rebuild impact using actual ACV/TDP, base versus incremental sales, supply constraints, and retailer-specific execution calendars.
 """
-    (PROJECT_ROOT / "monday_morning_memo.md").write_text(textwrap.dedent(memo).strip() + "\n", encoding="utf-8")
+    (PROJECT_ROOT / "stakeholder_recommendations.md").write_text(textwrap.dedent(memo).strip() + "\n", encoding="utf-8")
 
 
 def write_customer_playbook(outputs: dict[str, pd.DataFrame]) -> None:
@@ -1303,7 +1303,7 @@ def main() -> None:
     write_portfolio_case_study(outputs)
     write_methodology_and_qa(outputs)
     write_synthetic_data_notes(outputs)
-    write_monday_morning_memo(outputs)
+    write_stakeholder_recommendations(outputs)
     write_customer_playbook(outputs)
     zip_project()
     print(f"Project built: {PROJECT_ROOT}")

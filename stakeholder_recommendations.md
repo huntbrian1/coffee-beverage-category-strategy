@@ -1,28 +1,28 @@
-# Monday Morning Memo
+# Stakeholder Recommendations
 
-## Subject
+## Immediate Readout
 
-Coffee & Beverage L52 read: where I would push first
+Coffee & Beverage L52 read: recommended first moves
 
-## Short Version
+## Summary
 
-I would not make this a broad "category is up" story. The useful story is narrower: Coffee is creating the largest dollar growth, Starbucks at Home is gaining share, and the best next moves are customer-specific execution fixes.
+This should not be framed as a broad "category is up" story. The useful read is narrower: Coffee is creating the largest dollar growth, Starbucks at Home is gaining share, and the best next moves are customer-specific execution fixes.
 
-## What I Would Lead With
+## Recommended Focus
 
 - Coffee in Grocery is the largest category-channel dollar gain, up $52.7K.
 - Starbucks at Home is the clearest share story, up 1.19 share points in Coffee.
 - The first customer conversation should be Costco coffee, not a general portfolio review.
 - Walmart deserves a practical in-stock follow-up because the opportunity is less about persuasion and more about execution discipline.
 
-## What I Would Ask For
+## Next Data Pulls
 
 1. Confirm whether the Costco Starbucks at Home opportunities line up with actual modular timing and display windows.
 2. Pull real TDP / ACV / velocity for P006, P007, and P028 before making any distribution claim.
 3. Ask Revenue Management to split promo lift into base and incremental. The current descriptive lift is useful, but not enough for a final promo recommendation.
 4. Ask eCommerce for paid search spend and content score so the digital shelf read can separate rank problems from media problems.
 
-## Two Customer Follow-Ups I Would Book
+## Customer Follow-Ups
 
 | Customer | Why | First Ask |
 |---|---|---|
@@ -60,4 +60,4 @@ I would not make this a broad "category is up" story. The useful story is narrow
 
 ## Watchout
 
-I would be careful not to oversell the dollar sizing. The ranking is the value here. With real Circana/customer data, I would rebuild the impact model using actual ACV/TDP, base versus incremental, supply constraints, and retailer-specific execution calendars.
+Avoid overselling the dollar sizing. The ranking is the value here. With real Circana/customer data, the next version should rebuild impact using actual ACV/TDP, base versus incremental sales, supply constraints, and retailer-specific execution calendars.
