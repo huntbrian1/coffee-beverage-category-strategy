@@ -1,8 +1,6 @@
 # Nestle Coffee & Beverage Category Strategy Project
 
-This is a Coffee & Beverage category strategy portfolio case study for CPG commercial analytics and category management. It uses only Python, SQL and Excel: SQLite for analysis queries, and Python for running the project, exporting tables, and creating charts, and Excel for an organized reproduction and explansion on the analysis.
-
-The data is synthetic and shareable. It is not actual Circana, retailer, Nestle, or competitor data.
+This is a Coffee & Beverage category strategy portfolio case study for CPG commercial analytics and category management. All analysis, SQL queries, and visualizations were written from scratch using Python, SQL (SQLite), and Excel. The underlying dataset is synthetic — generated with Python to simulate realistic CPG market data — and is not actual Circana, retailer, Nestle, or competitor data.
 
 ## Start Here
 
