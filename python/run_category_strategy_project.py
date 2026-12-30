@@ -430,7 +430,7 @@ def build_prioritized_action_plan(outputs: dict[str, pd.DataFrame]) -> pd.DataFr
             "priority": 1,
             "initiative": "Win club coffee trips with Starbucks at Home focus SKUs",
             "commercial_lever": "Merchandising test",
-            "evidence": f"Top Costco opportunities average {club_starbucks['opportunity_score'].mean():.1f} on the opportunity score, led by P007 in New York and Los Angeles.",
+            "evidence": f"Top Costco opportunities average {club_starbucks['opportunity_score'].mean():.4f} on the opportunity score, led by P007 in New York and Los Angeles.",
             "recommended_action": "Test club-specific display, feature, and bundle support for P007 pods, P006 ground coffee, and P028 cold brew concentrate in priority markets.",
             "primary_kpi": "Dollars per ACV, dollar share, margin rate, promoted lift",
             "directional_size": money(estimate_execution_upside(club_starbucks)),
