@@ -141,7 +141,7 @@ agg AS (
         COUNT(*) AS store_sku_weeks,
         AVG(s.units_sold) AS avg_units,
         AVG(s.dollar_sales) AS avg_dollars,
-        SUM(s.gross_margin_dollars) / NULLIF(SUM(s.dollar_sales), 0) AS avg_margin_rate,
+        SUM(s.gross_margin_dollars) * 1.0 / NULLIF(SUM(s.dollar_sales), 0) AS avg_margin_rate,
         AVG(s.promo_depth) AS avg_promo_depth,
         AVG(s.feature_flag) AS feature_rate,
         AVG(s.display_flag) AS display_rate
