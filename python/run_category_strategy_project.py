@@ -23,7 +23,7 @@ ZIP_PATH = PROJECT_ROOT.parent / "nestle_coffee_beverage_category_strategy_proje
 SQL_QUERIES = {
     "01_category_channel_growth": """
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 period_sales AS (
     SELECT
@@ -74,7 +74,7 @@ ORDER BY dollar_change DESC;
 """,
     "02_brand_share_change": """
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 sales AS (
     SELECT
@@ -128,8 +128,9 @@ FROM pivoted
 ORDER BY share_point_change DESC;
 """,
     "03_promo_effectiveness": """
+    -- Promotional lift is observational and does not establish causation.
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 agg AS (
     SELECT
@@ -140,7 +141,7 @@ agg AS (
         COUNT(*) AS store_sku_weeks,
         AVG(s.units_sold) AS avg_units,
         AVG(s.dollar_sales) AS avg_dollars,
-        AVG(s.gross_margin_dollars / NULLIF(s.dollar_sales, 0)) AS avg_margin_rate,
+        SUM(s.gross_margin_dollars) / NULLIF(SUM(s.dollar_sales), 0) AS avg_margin_rate,
         AVG(s.promo_depth) AS avg_promo_depth,
         AVG(s.feature_flag) AS feature_rate,
         AVG(s.display_flag) AS display_rate
@@ -178,8 +179,9 @@ JOIN base
 ORDER BY estimated_unit_lift_pct DESC;
 """,
     "04_customer_sku_opportunity_score": """
+    -- Weights and thresholds are heuristic and require calibration.
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 nestle AS (
     SELECT
@@ -236,9 +238,9 @@ SELECT
     ROUND(n.avg_in_stock, 3) AS avg_in_stock,
     ROUND(n.dollars_per_acv_weight, 2) AS dollars_per_acv_weight,
     ROUND(
-        (n.dollars_per_acv_weight * (1 - n.avg_distribution) * 0.70)
-        + (n.nestle_sku_dollars * (1 - n.avg_in_stock) * 0.30),
-        2
+        (n.dollars_per_acv_weight * 1.0 / NULLIF(MAX(n.dollars_per_acv_weight) OVER (PARTITION BY n.category), 0) * (1 - n.avg_distribution) * 0.70)
+        + (n.nestle_sku_dollars * 1.0 / NULLIF(MAX(n.nestle_sku_dollars) OVER (PARTITION BY n.category), 0) * (1 - n.avg_in_stock) * 0.30),
+        4
     ) AS opportunity_score,
     CASE
         WHEN n.avg_distribution < 0.82 THEN 'Distribution expansion'
@@ -257,7 +259,7 @@ ORDER BY opportunity_score DESC;
 """,
     "05_digital_shelf_opportunities": """
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_ecommerce_search
 )
 SELECT
     p.brand,
@@ -269,11 +271,9 @@ SELECT
     ROUND(AVG(e.conversion_rate_pct), 2) AS avg_conversion_rate_pct,
     ROUND(AVG(e.add_to_cart_rate_pct), 2) AS avg_add_to_cart_rate_pct,
     ROUND(AVG(e.paid_search_flag), 3) AS paid_search_rate,
+    -- Mean of row-level heuristic scores; rank gap is not a causal estimate.
     ROUND(
-        MAX(AVG(e.organic_search_rank) - 8, 0)
-        * AVG(e.conversion_rate_pct)
-        * AVG(e.page_views)
-        / 100,
+        AVG(MAX(e.organic_search_rank - 8, 0) * e.conversion_rate_pct * e.page_views / 100.0),
         2
     ) AS digital_shelf_opportunity_score
 FROM fact_ecommerce_search e
@@ -286,9 +286,11 @@ ORDER BY digital_shelf_opportunity_score DESC
 LIMIT 40;
 """,
     "06_household_panel_hotspots": """
+    -- Loyalty is a synthetic proxy; averages are unweighted row means.
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_household_panel
 )
+-- Unweighted row means; loyalty depth is an illustrative proxy, not measured loyalty.
 SELECT
     m.region,
     m.market_name,
@@ -388,7 +390,7 @@ def load_query_outputs() -> dict[str, pd.DataFrame]:
                 date(MAX(week_start), '-364 days', '+7 days') AS latest_52_start,
                 date(MAX(week_start), '-728 days', '+7 days') AS prior_52_start,
                 date(MAX(week_start), '-364 days') AS prior_52_end
-            FROM dim_calendar;
+            FROM fact_weekly_sales;
             """,
             conn,
         )
