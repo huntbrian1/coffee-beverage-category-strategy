@@ -476,10 +476,10 @@ def build_prioritized_action_plan(outputs: dict[str, pd.DataFrame]) -> pd.DataFr
     rows.append(
         {
             "priority": 4,
-            "initiative": "Use Coffee-Mate household strength to defend creamer leadership",
+            "initiative": "Explore synthetic Coffee-Mate household scenarios",
             "commercial_lever": "Assortment and shopper messaging",
-            "evidence": f"Coffee-Mate owns the strongest panel hotspots, averaging {coffee_mate_panel['avg_household_penetration_pct'].mean():.2f}% penetration and {coffee_mate_panel['avg_repeat_rate_pct'].mean():.1f}% repeat in the top markets.",
-            "recommended_action": "Protect lead flavors, defend shelf facings, and tie retailer stories to repeatable coffee rituals in Boston, Los Angeles, Atlanta, and New York.",
+            "evidence": f"In the synthetic panel, selected Coffee-Mate rows average {coffee_mate_panel['avg_household_penetration_pct'].mean():.2f}% penetration and {coffee_mate_panel['avg_repeat_rate_pct'].mean():.1f}% repeat across selected rows (unweighted synthetic proxies, not observed consumer behavior).",
+            "recommended_action": "Treat this as an illustrative hypothesis; validate with observed panel and retailer data before allocating shelf space or marketing.",
             "primary_kpi": "Household penetration, repeat rate, shelf facings, dollar share",
             "directional_size": money(estimate_execution_upside(coffee_mate_opp)),
             "owner": "Category Strategy + Brand + Shopper Insights",
