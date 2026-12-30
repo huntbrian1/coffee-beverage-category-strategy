@@ -44,11 +44,11 @@ SELECT
     ROUND(latest_52_dollars, 2) AS latest_52_dollars,
     ROUND(prior_52_dollars, 2) AS prior_52_dollars,
     ROUND(latest_52_dollars - prior_52_dollars, 2) AS dollar_change,
-    ROUND((latest_52_dollars / NULLIF(prior_52_dollars, 0)) - 1, 4) AS dollar_growth_pct,
+    ROUND((latest_52_dollars * 1.0 / NULLIF(prior_52_dollars, 0)) - 1, 4) AS dollar_growth_pct,
     latest_52_units,
     prior_52_units,
-    ROUND(latest_52_margin / NULLIF(latest_52_dollars, 0), 4) AS latest_margin_rate,
-    ROUND(prior_52_margin / NULLIF(prior_52_dollars, 0), 4) AS prior_margin_rate
+    ROUND(latest_52_margin * 1.0 / NULLIF(latest_52_dollars, 0), 4) AS latest_margin_rate,
+    ROUND(prior_52_margin * 1.0 / NULLIF(prior_52_dollars, 0), 4) AS prior_margin_rate
 FROM pivoted
 ORDER BY dollar_change DESC;
 
@@ -79,7 +79,7 @@ shares AS (
         manufacturer,
         brand,
         dollars,
-        dollars / NULLIF(SUM(dollars) OVER (PARTITION BY period, category), 0) AS dollar_share
+        dollars * 1.0 / NULLIF(SUM(dollars) OVER (PARTITION BY period, category), 0) AS dollar_share
     FROM sales
     WHERE period IS NOT NULL
 ),
@@ -176,7 +176,7 @@ nestle AS (
         SUM(s.gross_margin_dollars) AS nestle_sku_margin,
         AVG(s.acv_distribution) AS avg_distribution,
         AVG(s.in_stock_rate) AS avg_in_stock,
-        SUM(s.dollar_sales) / NULLIF(SUM(st.acv_weight), 0) AS dollars_per_acv_weight
+        SUM(s.dollar_sales) * 1.0 / NULLIF(SUM(st.acv_weight), 0) AS dollars_per_acv_weight
     FROM fact_weekly_sales s
     JOIN dim_product p ON p.product_id = s.product_id
     JOIN dim_store st ON st.store_id = s.store_id
@@ -211,8 +211,8 @@ SELECT
     n.product_id,
     n.segment,
     ROUND(n.nestle_sku_dollars, 2) AS nestle_sku_dollars,
-    ROUND(n.nestle_sku_margin / NULLIF(n.nestle_sku_dollars, 0), 4) AS margin_rate,
-    ROUND(n.nestle_sku_dollars / NULLIF(ct.category_dollars, 0), 4) AS sku_share_of_category,
+    ROUND(n.nestle_sku_margin * 1.0 / NULLIF(n.nestle_sku_dollars, 0), 4) AS margin_rate,
+    ROUND(n.nestle_sku_dollars * 1.0 / NULLIF(ct.category_dollars, 0), 4) AS sku_share_of_category,
     ROUND(n.avg_distribution, 3) AS avg_distribution,
     ROUND(n.avg_in_stock, 3) AS avg_in_stock,
     ROUND(n.dollars_per_acv_weight, 2) AS dollars_per_acv_weight,
@@ -225,7 +225,7 @@ SELECT
     CASE
         WHEN n.avg_distribution < 0.82 THEN 'Distribution expansion'
         WHEN n.avg_in_stock < 0.945 THEN 'In-stock recovery'
-        WHEN n.nestle_sku_dollars / NULLIF(ct.category_dollars, 0) < 0.18 THEN 'Share defense'
+        WHEN n.nestle_sku_dollars * 1.0 / NULLIF(ct.category_dollars, 0) < 0.18 THEN 'Share defense'
         ELSE 'Merchandising test'
     END AS recommended_lever
 FROM nestle n
