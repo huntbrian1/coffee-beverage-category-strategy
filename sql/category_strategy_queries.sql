@@ -3,7 +3,7 @@
 
 -- 01_category_channel_growth
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 period_sales AS (
     SELECT
@@ -44,17 +44,17 @@ SELECT
     ROUND(latest_52_dollars, 2) AS latest_52_dollars,
     ROUND(prior_52_dollars, 2) AS prior_52_dollars,
     ROUND(latest_52_dollars - prior_52_dollars, 2) AS dollar_change,
-    ROUND((latest_52_dollars / NULLIF(prior_52_dollars, 0)) - 1, 4) AS dollar_growth_pct,
+    ROUND((latest_52_dollars * 1.0 / NULLIF(prior_52_dollars, 0)) - 1, 4) AS dollar_growth_pct,
     latest_52_units,
     prior_52_units,
-    ROUND(latest_52_margin / NULLIF(latest_52_dollars, 0), 4) AS latest_margin_rate,
-    ROUND(prior_52_margin / NULLIF(prior_52_dollars, 0), 4) AS prior_margin_rate
+    ROUND(latest_52_margin * 1.0 / NULLIF(latest_52_dollars, 0), 4) AS latest_margin_rate,
+    ROUND(prior_52_margin * 1.0 / NULLIF(prior_52_dollars, 0), 4) AS prior_margin_rate
 FROM pivoted
 ORDER BY dollar_change DESC;
 
 -- 02_brand_share_change
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 sales AS (
     SELECT
@@ -79,7 +79,7 @@ shares AS (
         manufacturer,
         brand,
         dollars,
-        dollars / NULLIF(SUM(dollars) OVER (PARTITION BY period, category), 0) AS dollar_share
+        dollars * 1.0 / NULLIF(SUM(dollars) OVER (PARTITION BY period, category), 0) AS dollar_share
     FROM sales
     WHERE period IS NOT NULL
 ),
@@ -108,8 +108,9 @@ FROM pivoted
 ORDER BY share_point_change DESC;
 
 -- 03_promo_effectiveness
+-- Promo vs. non-promo comparisons are observational and do not establish causal lift.
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 agg AS (
     SELECT
@@ -120,7 +121,7 @@ agg AS (
         COUNT(*) AS store_sku_weeks,
         AVG(s.units_sold) AS avg_units,
         AVG(s.dollar_sales) AS avg_dollars,
-        AVG(s.gross_margin_dollars / NULLIF(s.dollar_sales, 0)) AS avg_margin_rate,
+        SUM(s.gross_margin_dollars) * 1.0 / NULLIF(SUM(s.dollar_sales), 0) AS avg_margin_rate,
         AVG(s.promo_depth) AS avg_promo_depth,
         AVG(s.feature_flag) AS feature_rate,
         AVG(s.display_flag) AS display_rate
@@ -159,7 +160,7 @@ ORDER BY estimated_unit_lift_pct DESC;
 
 -- 04_customer_sku_opportunity_score
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_weekly_sales
 ),
 nestle AS (
     SELECT
@@ -175,7 +176,7 @@ nestle AS (
         SUM(s.gross_margin_dollars) AS nestle_sku_margin,
         AVG(s.acv_distribution) AS avg_distribution,
         AVG(s.in_stock_rate) AS avg_in_stock,
-        SUM(s.dollar_sales) / NULLIF(SUM(st.acv_weight), 0) AS dollars_per_acv_weight
+        SUM(s.dollar_sales) * 1.0 / NULLIF(SUM(st.acv_weight), 0) AS dollars_per_acv_weight
     FROM fact_weekly_sales s
     JOIN dim_product p ON p.product_id = s.product_id
     JOIN dim_store st ON st.store_id = s.store_id
@@ -210,20 +211,21 @@ SELECT
     n.product_id,
     n.segment,
     ROUND(n.nestle_sku_dollars, 2) AS nestle_sku_dollars,
-    ROUND(n.nestle_sku_margin / NULLIF(n.nestle_sku_dollars, 0), 4) AS margin_rate,
-    ROUND(n.nestle_sku_dollars / NULLIF(ct.category_dollars, 0), 4) AS sku_share_of_category,
+    ROUND(n.nestle_sku_margin * 1.0 / NULLIF(n.nestle_sku_dollars, 0), 4) AS margin_rate,
+    ROUND(n.nestle_sku_dollars * 1.0 / NULLIF(ct.category_dollars, 0), 4) AS sku_share_of_category,
     ROUND(n.avg_distribution, 3) AS avg_distribution,
     ROUND(n.avg_in_stock, 3) AS avg_in_stock,
     ROUND(n.dollars_per_acv_weight, 2) AS dollars_per_acv_weight,
+    -- Score is relative to category maxima; weights and lever thresholds are illustrative, not calibrated.
     ROUND(
-        (n.dollars_per_acv_weight * (1 - n.avg_distribution) * 0.70)
-        + (n.nestle_sku_dollars * (1 - n.avg_in_stock) * 0.30),
-        2
+        (n.dollars_per_acv_weight * 1.0 / NULLIF(MAX(n.dollars_per_acv_weight) OVER (PARTITION BY n.category), 0) * (1 - n.avg_distribution) * 0.70)
+        + (n.nestle_sku_dollars * 1.0 / NULLIF(MAX(n.nestle_sku_dollars) OVER (PARTITION BY n.category), 0) * (1 - n.avg_in_stock) * 0.30),
+4
     ) AS opportunity_score,
     CASE
         WHEN n.avg_distribution < 0.82 THEN 'Distribution expansion'
         WHEN n.avg_in_stock < 0.945 THEN 'In-stock recovery'
-        WHEN n.nestle_sku_dollars / NULLIF(ct.category_dollars, 0) < 0.18 THEN 'Share defense'
+        WHEN n.nestle_sku_dollars * 1.0 / NULLIF(ct.category_dollars, 0) < 0.18 THEN 'Share defense'
         ELSE 'Merchandising test'
     END AS recommended_lever
 FROM nestle n
@@ -237,7 +239,7 @@ ORDER BY opportunity_score DESC;
 
 -- 05_digital_shelf_opportunities
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_ecommerce_search
 )
 SELECT
     p.brand,
@@ -249,11 +251,9 @@ SELECT
     ROUND(AVG(e.conversion_rate_pct), 2) AS avg_conversion_rate_pct,
     ROUND(AVG(e.add_to_cart_rate_pct), 2) AS avg_add_to_cart_rate_pct,
     ROUND(AVG(e.paid_search_flag), 3) AS paid_search_rate,
+    -- Mean of row-level heuristic scores; rank gap is not a causal estimate.
     ROUND(
-        MAX(AVG(e.organic_search_rank) - 8, 0)
-        * AVG(e.conversion_rate_pct)
-        * AVG(e.page_views)
-        / 100,
+        AVG(MAX(e.organic_search_rank - 8, 0) * e.conversion_rate_pct * e.page_views / 100.0),
         2
     ) AS digital_shelf_opportunity_score
 FROM fact_ecommerce_search e
@@ -267,9 +267,10 @@ LIMIT 40;
 
 -- 06_household_panel_hotspots
 WITH bounds AS (
-    SELECT MAX(week_start) AS max_week FROM dim_calendar
+    SELECT MAX(week_start) AS max_week FROM fact_household_panel
 )
-SELECT
+-- Unweighted row means; loyalty depth is an illustrative proxy, not measured loyalty.
+    SELECT
     m.region,
     m.market_name,
     h.category,

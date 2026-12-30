@@ -2,6 +2,8 @@
 
 This is a Coffee & Beverage category strategy portfolio case study for CPG commercial analytics and category management. The analysis, SQL queries, and visualizations were built using Python, SQL (SQLite), and Excel. The dataset is synthetic and is not actual Circana, retailer, Nestle, or competitor data.
 
+**Metric review note:** The result tables, stakeholder workbook, and charts on this branch were refreshed using the updated runner at bc0426f. Narrative documents may still reflect prior outputs. Opportunity scores and thresholds are heuristic; promotional comparisons are observational; and household panel metrics are synthetic proxies.
+
 ## Start Here
 
 1. `portfolio_case_study.md` - polished project narrative.

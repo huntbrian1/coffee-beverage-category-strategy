@@ -1,37 +1,37 @@
 brand,product_id,segment,search_term,avg_organic_rank,avg_page_views,avg_conversion_rate_pct,avg_add_to_cart_rate_pct,paid_search_rate,digital_shelf_opportunity_score
-Starbucks at Home,P007,Single Serve Pods,instant coffee,15.54,252.0,4.86,8.06,0.327,92.4
-Starbucks at Home,P007,Single Serve Pods,coffee pods,16.02,243.0,4.52,7.66,0.365,88.16
-Starbucks at Home,P007,Single Serve Pods,ground coffee,16.21,243.0,4.33,7.37,0.385,86.33
-Starbucks at Home,P006,Ground Coffee,coffee pods,16.25,211.0,4.85,8.34,0.327,84.44
-Starbucks at Home,P006,Ground Coffee,instant coffee,16.13,185.0,4.97,7.99,0.308,74.75
-Natural Bliss,P004,Natural Creamer,coffee creamer,16.1,178.0,4.64,7.87,0.308,67.0
-Nescafe,P009,Instant Coffee,instant coffee,15.19,175.0,4.92,8.01,0.288,61.86
-Starbucks at Home,P006,Ground Coffee,ground coffee,13.6,228.0,4.83,7.85,0.346,61.73
-Starbucks at Home,P028,Cold Brew Concentrate,ground coffee,15.1,166.0,5.04,8.15,0.346,59.32
-Nescafe,P009,Instant Coffee,ground coffee,15.9,153.0,4.74,7.86,0.365,57.53
-Natural Bliss,P004,Natural Creamer,vanilla creamer,16.92,138.0,4.58,7.71,0.308,56.51
-Starbucks at Home,P028,Cold Brew Concentrate,coffee pods,16.27,146.0,4.58,7.76,0.308,55.16
-Coffee-Mate,P001,Refrigerated Creamer,oat creamer,16.96,137.0,4.39,7.25,0.308,53.87
-Nesquik,P012,Chocolate Powder,kids drink mix,16.85,120.0,5.04,8.19,0.269,53.32
-Coffee-Mate,P001,Refrigerated Creamer,coffee creamer,17.06,131.0,4.47,7.74,0.308,53.19
-Nescafe,P009,Instant Coffee,coffee pods,17.4,123.0,4.56,7.71,0.385,52.92
-Natural Bliss,P005,Natural Creamer,vanilla creamer,14.75,162.0,4.77,7.92,0.423,52.21
-Nesquik,P012,Chocolate Powder,hot cocoa,16.17,132.0,4.65,7.57,0.212,50.2
-Starbucks at Home,P028,Cold Brew Concentrate,instant coffee,13.48,193.0,4.61,7.57,0.308,48.87
-Coffee-Mate,P003,Shelf Stable Creamer,oat creamer,16.0,123.0,4.91,7.72,0.327,48.14
-Coffee-Mate,P001,Refrigerated Creamer,vanilla creamer,16.85,120.0,4.46,7.62,0.327,47.44
-Coffee-Mate,P002,Refrigerated Creamer,oat creamer,15.37,134.0,4.68,7.64,0.404,46.06
-Coffee-Mate,P003,Shelf Stable Creamer,vanilla creamer,17.42,100.0,4.89,8.22,0.346,45.89
-Coffee-Mate,P002,Refrigerated Creamer,vanilla creamer,15.48,139.0,4.29,7.07,0.25,44.55
-Coffee-Mate,P002,Refrigerated Creamer,coffee creamer,14.88,140.0,4.5,7.45,0.327,43.55
-Natural Bliss,P004,Natural Creamer,oat creamer,14.54,141.0,4.64,7.55,0.385,42.82
-Starbucks at Home,P008,Ready-to-Drink Coffee,cold brew,15.46,117.0,4.73,7.98,0.327,41.13
-Starbucks at Home,P008,Ready-to-Drink Coffee,bottled coffee,16.6,104.0,4.46,7.46,0.346,39.99
-Coffee-Mate,P003,Shelf Stable Creamer,coffee creamer,18.13,89.0,4.34,7.31,0.308,39.32
-Natural Bliss,P005,Natural Creamer,coffee creamer,15.6,109.0,4.63,8.07,0.423,38.37
-Natural Bliss,P005,Natural Creamer,oat creamer,14.69,123.0,4.66,7.48,0.25,38.33
-Starbucks at Home,P008,Ready-to-Drink Coffee,iced coffee,16.27,102.0,4.53,7.52,0.25,38.25
-Coffee-Mate,P027,Seasonal Creamer,oat creamer,16.33,83.0,4.84,7.96,0.25,33.48
-Nesquik,P012,Chocolate Powder,chocolate milk mix,15.13,96.0,4.36,7.29,0.365,30.01
-Coffee-Mate,P027,Seasonal Creamer,vanilla creamer,15.4,88.0,4.49,7.53,0.269,29.41
-Coffee-Mate,P027,Seasonal Creamer,coffee creamer,16.85,60.0,4.65,7.62,0.308,24.84
+Starbucks at Home,P007,Single Serve Pods,instant coffee,15.54,252.0,4.86,8.06,0.327,76.35
+Starbucks at Home,P007,Single Serve Pods,coffee pods,16.02,243.0,4.52,7.66,0.365,72.47
+Starbucks at Home,P007,Single Serve Pods,ground coffee,16.21,243.0,4.33,7.37,0.385,68.17
+Starbucks at Home,P006,Ground Coffee,instant coffee,16.13,185.0,4.97,7.99,0.308,59.92
+Starbucks at Home,P006,Ground Coffee,coffee pods,16.25,211.0,4.85,8.34,0.327,58.32
+Starbucks at Home,P006,Ground Coffee,ground coffee,13.6,228.0,4.83,7.85,0.346,46.49
+Starbucks at Home,P028,Cold Brew Concentrate,coffee pods,16.27,146.0,4.58,7.76,0.308,42.16
+Starbucks at Home,P028,Cold Brew Concentrate,ground coffee,15.1,166.0,5.04,8.15,0.346,41.89
+Natural Bliss,P004,Natural Creamer,coffee creamer,16.1,178.0,4.64,7.87,0.308,41.73
+Coffee-Mate,P002,Refrigerated Creamer,vanilla creamer,15.48,139.0,4.29,7.07,0.25,40.71
+Coffee-Mate,P001,Refrigerated Creamer,vanilla creamer,16.85,120.0,4.46,7.62,0.327,40.55
+Nescafe,P009,Instant Coffee,coffee pods,17.4,123.0,4.56,7.71,0.385,40.12
+Nesquik,P012,Chocolate Powder,hot cocoa,16.17,132.0,4.65,7.57,0.212,39.41
+Coffee-Mate,P001,Refrigerated Creamer,coffee creamer,17.06,131.0,4.47,7.74,0.308,39.26
+Nescafe,P009,Instant Coffee,instant coffee,15.19,175.0,4.92,8.01,0.288,38.31
+Coffee-Mate,P001,Refrigerated Creamer,oat creamer,16.96,137.0,4.39,7.25,0.308,37.94
+Nesquik,P012,Chocolate Powder,kids drink mix,16.85,120.0,5.04,8.19,0.269,35.78
+Coffee-Mate,P003,Shelf Stable Creamer,vanilla creamer,17.42,100.0,4.89,8.22,0.346,35.34
+Nescafe,P009,Instant Coffee,ground coffee,15.9,153.0,4.74,7.86,0.365,35.17
+Coffee-Mate,P002,Refrigerated Creamer,oat creamer,15.37,134.0,4.68,7.64,0.404,35.05
+Natural Bliss,P004,Natural Creamer,vanilla creamer,16.92,138.0,4.58,7.71,0.308,34.3
+Coffee-Mate,P003,Shelf Stable Creamer,oat creamer,16.0,123.0,4.91,7.72,0.327,34.23
+Starbucks at Home,P008,Ready-to-Drink Coffee,bottled coffee,16.6,104.0,4.46,7.46,0.346,32.97
+Starbucks at Home,P028,Cold Brew Concentrate,instant coffee,13.48,193.0,4.61,7.57,0.308,32.41
+Natural Bliss,P005,Natural Creamer,oat creamer,14.69,123.0,4.66,7.48,0.25,31.93
+Coffee-Mate,P003,Shelf Stable Creamer,coffee creamer,18.13,89.0,4.34,7.31,0.308,31.34
+Natural Bliss,P004,Natural Creamer,oat creamer,14.54,141.0,4.64,7.55,0.385,30.31
+Natural Bliss,P005,Natural Creamer,vanilla creamer,14.75,162.0,4.77,7.92,0.423,29.71
+Natural Bliss,P005,Natural Creamer,coffee creamer,15.6,109.0,4.63,8.07,0.423,29.37
+Starbucks at Home,P008,Ready-to-Drink Coffee,iced coffee,16.27,102.0,4.53,7.52,0.25,28.32
+Coffee-Mate,P002,Refrigerated Creamer,coffee creamer,14.88,140.0,4.5,7.45,0.327,27.71
+Starbucks at Home,P008,Ready-to-Drink Coffee,cold brew,15.46,117.0,4.73,7.98,0.327,24.91
+Coffee-Mate,P027,Seasonal Creamer,oat creamer,16.33,83.0,4.84,7.96,0.25,24.88
+Nesquik,P012,Chocolate Powder,chocolate milk mix,15.13,96.0,4.36,7.29,0.365,24.29
+Coffee-Mate,P027,Seasonal Creamer,coffee creamer,16.85,60.0,4.65,7.62,0.308,19.88
+Coffee-Mate,P027,Seasonal Creamer,vanilla creamer,15.4,88.0,4.49,7.53,0.269,19.31
