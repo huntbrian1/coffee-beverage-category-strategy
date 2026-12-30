@@ -606,8 +606,8 @@ def chart_promo(df: pd.DataFrame) -> None:
     ax.axvline(plot_df["lift_pct"].median(), color="#9ca3af", linewidth=0.8, linestyle="--")
     for _, row in plot_df.sort_values("lift_pct", ascending=False).head(8).iterrows():
         ax.annotate(row["label"], (row["lift_pct"], row["margin_point_delta"]), fontsize=8, xytext=(5, 4), textcoords="offset points")
-    ax.set_title("Promo Lift Versus Margin Tradeoff")
-    ax.set_xlabel("Estimated Unit Lift")
+    ax.set_title("Promo vs Non-Promo: Observational Comparison")
+    ax.set_xlabel("Unit Difference vs Non-Promo (%)")
     ax.set_ylabel("Margin Point Delta")
     ax.xaxis.set_major_formatter(lambda x, _pos: f"{x:.0f}%")
     ax.yaxis.set_major_formatter(lambda y, _pos: f"{y:.1f} pts")
